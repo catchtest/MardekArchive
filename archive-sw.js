@@ -125,7 +125,7 @@ self.addEventListener('fetch', event => {
   if (requestedRange) return
   if (request.mode === 'navigate' && ['', 'index.html'].includes(path)) {
     event.respondWith(navigate(request, path))
-  } else if (/\.(js|css|svg|webp|json)$/.test(path) && !['archive-sw.js', 'archive-assets.json'].includes(path)) {
+  } else if (/\.(js|css|svg|webp|json|bin)$/.test(path) && !['archive-sw.js', 'archive-assets.json'].includes(path)) {
     event.respondWith(asset(request, path, new URL(request.url).search))
   }
 })
